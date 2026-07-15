@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>GitHub Repo Watcher</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; width: 360px; margin: 0; color: #24292e; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid #e1e4e8; }
+  header h1 { font-size: 14px; margin: 0; }
+  #count { font-size: 12px; font-weight: 600; color: #d73a49; }
+  .actions { display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid #e1e4e8; }
+  button { font-size: 12px; padding: 4px 8px; border: 1px solid #d1d5da; background: #fafbfc; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #f3f4f6; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  ul { list-style: none; margin: 0; padding: 0; max-height: 360px; overflow-y: auto; }
+  li { border-bottom: 1px solid #eee; }
+  li a { display: block; padding: 8px 12px; text-decoration: none; color: #24292e; font-size: 13px; }
+  li a:hover { background: #f6f8fa; }
+  .meta { font-size: 11px; color: #586069; margin-top: 2px; }
+  .badge-type { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 10px; margin-right: 6px; }
+  .type-pr { background: #dbedff; color: #0366d6; }
+  .type-issue { background: #dcffe4; color: #22863a; }
+  .empty { padding: 24px 12px; text-align: center; color: #586069; font-size: 13px; }
+  footer { padding: 6px 12px; border-top: 1px solid #e1e4e8; }
+  footer a { font-size: 11px; color: #586069; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Repo Watcher</h1>
+    <span id="count"></span>
+  </header>
+  <div class="actions">
+    <button id="refresh">Refresh</button>
+    <button id="open-all">Open all</button>
+  </div>
+  <ul id="list"></ul>
+  <div id="empty" class="empty" style="display: none;">No updates waiting. 🎉</div>
+  <footer><a href="#" id="open-options">Settings</a></footer>
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

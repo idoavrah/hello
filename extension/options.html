@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>GitHub Repo Watcher — Settings</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 520px; margin: 24px auto; color: #24292e; }
+  h1 { font-size: 18px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin-top: 16px; margin-bottom: 4px; }
+  input[type="text"], input[type="password"], input[type="number"] {
+    width: 100%; padding: 6px 8px; border: 1px solid #d1d5da; border-radius: 6px; box-sizing: border-box; font-size: 13px;
+  }
+  .hint { font-size: 11px; color: #586069; margin-top: 4px; }
+  .repo-row { display: flex; gap: 6px; margin-top: 6px; }
+  .repo-row input { flex: 1; }
+  #repos { margin-top: 8px; }
+  button.primary { margin-top: 20px; padding: 8px 14px; background: #2ea44f; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  button.primary:hover { background: #2c974b; }
+  #status { margin-left: 10px; font-size: 12px; color: #22863a; }
+  button.add { margin-top: 8px; padding: 4px 8px; border: 1px solid #d1d5da; background: #fafbfc; border-radius: 6px; cursor: pointer; font-size: 12px; }
+  button.remove { padding: 4px 8px; background: #fafbfc; border: 1px solid #d1d5da; border-radius: 6px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>GitHub Repo Watcher — Settings</h1>
+
+  <label for="token">GitHub Personal Access Token</label>
+  <input type="password" id="token" placeholder="ghp_..." />
+  <div class="hint">Needs "repo" scope for private repos (or no scope for public-only). Stored only in this browser's local extension storage.</div>
+
+  <label>Tracked repositories</label>
+  <div id="repos"></div>
+  <button class="add" id="add-repo">+ Add repo</button>
+
+  <label for="interval">Poll interval (minutes)</label>
+  <input type="number" id="interval" min="1" step="1" style="width: 100px" />
+
+  <div>
+    <button class="primary" id="save">Save</button>
+    <span id="status"></span>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
